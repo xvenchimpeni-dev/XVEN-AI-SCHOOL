@@ -207,3 +207,40 @@ else:
     print("Invalid choice.")
 
 
+package com.xven.aischool
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.TextView
+import android.widget.LinearLayout
+import android.view.Gravity
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.gravity = Gravity.CENTER
+        layout.setPadding(24, 24, 24, 24)
+
+        val title = TextView(this)
+        title.text = "XVEN AI SCHOOL"
+        title.textSize = 28f
+        title.gravity = Gravity.CENTER
+
+        val welcome = TextView(this)
+        welcome.text = "Learn Anywhere. Learn Offline."
+        welcome.textSize = 18f
+        welcome.gravity = Gravity.CENTER
+
+        layout.addView(title)
+        layout.addView(welcome)
+
+        setContentView(layout)
+    }
+}
+
+
+
