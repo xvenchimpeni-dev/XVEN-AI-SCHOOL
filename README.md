@@ -144,3 +144,66 @@ def xven_teacher():
 xven_teacher()
 
 
+# XVEN AI STUDENT REGISTRATION
+
+import json
+import os
+
+FILE = "students.json"
+
+def register_student():
+    name = input("Enter student name: ")
+    standard = input("Enter standard: ")
+    age = input("Enter age: ")
+
+    students = []
+
+    if os.path.exists(FILE):
+        with open(FILE, "r") as file:
+            students = json.load(file)
+
+    student = {
+        "name": name,
+        "standard": standard,
+        "age": age
+    }
+
+    students.append(student)
+
+    with open(FILE, "w") as file:
+        json.dump(students, file, indent=4)
+
+    print("Registration successful!")
+    print("Welcome to XVEN AI SCHOOL,", name)
+
+
+def show_students():
+    if not os.path.exists(FILE):
+        print("No students registered yet.")
+        return
+
+    with open(FILE, "r") as file:
+        students = json.load(file)
+
+    print("\n=== REGISTERED STUDENTS ===")
+
+    for student in students:
+        print("Name:", student["name"])
+        print("Standard:", student["standard"])
+        print("Age:", student["age"])
+        print("--------------------")
+
+
+print("1. Register student")
+print("2. View students")
+
+choice = input("Choose: ")
+
+if choice == "1":
+    register_student()
+elif choice == "2":
+    show_students()
+else:
+    print("Invalid choice.")
+
+
