@@ -1,0 +1,51 @@
+
+# XVEN AI LANGUAGE SYSTEM
+
+lessons = {
+    "mathematics": {
+        "English": "Addition means putting numbers together.",
+        "Chichewa": "Kuphatikiza kumatanthauza kuwonjezera manambala."
+    },
+    "english": {
+        "English": "A noun is a naming word.",
+        "Chichewa": "Noun ndi mawu otchulira munthu, malo kapena chinthu."
+    },
+    "science": {
+        "English": "Plants need water, air and sunlight.",
+        "Chichewa": "Zomera zimafuna madzi, mpweya ndi kuwala kwa dzuwa."
+    },
+    "social studies": {
+        "English": "A community is a group of people living together.",
+        "Chichewa": "Dera ndi gulu la anthu okhala pamodzi."
+    }
+}
+
+
+def language_teacher():
+    print("\n=== XVEN AI LANGUAGE TEACHER ===")
+    print("1. English")
+    print("2. Chichewa")
+
+    choice = input("Choose language: ")
+
+    if choice == "1":
+        language = "English"
+    elif choice == "2":
+        language = "Chichewa"
+    else:
+        print("Invalid language.")
+        return
+
+    print("\nAvailable subjects:")
+    for subject in lessons:
+        print("-", subject.title())
+
+    subject = input("\nChoose subject: ").lower().strip()
+
+    if subject in lessons:
+        print("\n", lessons[subject][language])
+    else:
+        print("Subject not found.")
+
+
+language_teacher()
