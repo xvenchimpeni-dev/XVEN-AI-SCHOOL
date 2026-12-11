@@ -104,3 +104,43 @@ def start_exam():
 start_exam()
 
 
+
+# XVEN AI TEACHER
+
+def xven_teacher():
+    print("\n===== XVEN AI TEACHER =====")
+    print("Ask me about your lessons.")
+    print("Type 'exit' to stop.")
+
+    while True:
+        question = input("\nStudent: ").lower().strip()
+
+        if question == "exit":
+            print("XVEN AI: Goodbye. Keep learning!")
+            break
+
+        elif "what is a noun" in question:
+            print("XVEN AI: A noun is a naming word.")
+
+        elif "what is addition" in question:
+            print("XVEN AI: Addition means putting numbers together.")
+
+        elif "what is science" in question:
+            print("XVEN AI: Science is the study of the natural world.")
+
+        elif "what is community" in question:
+            print("XVEN AI: A community is a group of people living together.")
+
+        elif "moni" in question:
+            print("XVEN AI: Moni! Takulandirani ku XVEN AI SCHOOL.")
+
+        elif "chiyani" in question:
+            print("XVEN AI: Chonde funsani funso lanu momveka bwino.")
+
+        else:
+            print("XVEN AI: I don't know this answer yet.")
+            print("Please study your lesson or ask another question.")
+
+xven_teacher()
+
+
