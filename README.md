@@ -47,3 +47,60 @@ def learning_menu():
         print("Invalid choice. Try again.")
 
 learning_menu()
+
+
+# XVEN AI AUTOMATIC EXAMINATION
+
+def start_exam():
+    questions = [
+        {
+            "question": "What is 5 + 5?",
+            "answer": "10"
+        },
+        {
+            "question": "What is 10 x 2?",
+            "answer": "20"
+        },
+        {
+            "question": "What is 20 - 5?",
+            "answer": "15"
+        }
+    ]
+
+    score = 0
+
+    print("\n=== XVEN AI EXAMINATION ===")
+
+    for number, item in enumerate(questions, 1):
+        print("\nQuestion", number)
+        print(item["question"])
+
+        answer = input("Your answer: ")
+
+        if answer.strip().lower() == item["answer"].lower():
+            print("Correct!")
+            score += 1
+        else:
+            print("Incorrect!")
+            print("Correct answer:", item["answer"])
+
+    print("\n=== EXAM RESULTS ===")
+    print("Your score:", score, "/", len(questions))
+
+    percentage = (score / len(questions)) * 100
+
+    print("Percentage:", percentage, "%")
+
+    if percentage >= 80:
+        print("Grade: A")
+    elif percentage >= 60:
+        print("Grade: B")
+    elif percentage >= 40:
+        print("Grade: C")
+    else:
+        print("Grade: Needs improvement")
+
+
+start_exam()
+
+
